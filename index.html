@@ -848,10 +848,10 @@ function renderContact() {
   const addrs = [DATA.email, DATA.personalEmail].filter(Boolean);
   const mails = addrs.map((m) => `<li><a href="mailto:${esc(m)}">${esc(m)}</a></li>`).join("");
   const li = DATA.links.find((l) => l.label === "LinkedIn" && l.url);
-  $("hero-contact").innerHTML = "Get in touch: " + [
+  $("hero-contact").innerHTML = [
     ...addrs.map((m) => `<a href="mailto:${esc(m)}">${esc(m)}</a>`),
     ...(li ? [`<a href="${esc(li.url)}" target="_blank" rel="noopener">LinkedIn</a>`] : [])
-  ].join(", ");
+  ].join(" | ");
   $("contact-list").innerHTML = mails +
     DATA.links.filter((l) => l.url).map((l) => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a></li>`).join("");
 }
