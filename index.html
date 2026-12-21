@@ -111,7 +111,7 @@
     border-radius: 6px; box-shadow: 0 24px 50px -20px var(--shadow);
   }
 
-  .hero-contact { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .95rem; }
+  .hero-contact { margin: 1.5rem 0 0; font-size: .95rem; }
   .hero-contact a { color: inherit; text-underline-offset: 3px; }
   .hero-contact a:hover { color: var(--anth); }
 
@@ -285,7 +285,7 @@
           <a class="btn solid" href="#research">See my research</a>
           <button class="btn" type="button" data-cv>View / Download CV</button>
         </div>
-        <ul class="hero-contact" id="hero-contact" aria-label="Contact"></ul>
+        <p class="hero-contact" id="hero-contact"></p>
       </div>
       <figure class="portrait">
         <img src="photos/headshot.jpeg" alt="Portrait of Niharika Vullaganti" width="520" height="650">
@@ -845,10 +845,13 @@ function renderPosts() {
 }
 
 function renderContact() {
-  const mails = [DATA.email, DATA.personalEmail].filter(Boolean).map((m) => `<li><a href="mailto:${esc(m)}">${esc(m)}</a></li>`).join("");
-  const hl = DATA.links.filter((l) => l.url && ["Google Scholar", "LinkedIn"].includes(l.label))
-    .map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join("");
-  $("hero-contact").innerHTML = mails + hl;
+  const addrs = [DATA.email, DATA.personalEmail].filter(Boolean);
+  const mails = addrs.map((m) => `<li><a href="mailto:${esc(m)}">${esc(m)}</a></li>`).join("");
+  const li = DATA.links.find((l) => l.label === "LinkedIn" && l.url);
+  $("hero-contact").innerHTML = "Get in touch: " + [
+    ...addrs.map((m) => `<a href="mailto:${esc(m)}">${esc(m)}</a>`),
+    ...(li ? [`<a href="${esc(li.url)}" target="_blank" rel="noopener">LinkedIn</a>`] : [])
+  ].join(", ");
   $("contact-list").innerHTML = mails +
     DATA.links.filter((l) => l.url).map((l) => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a></li>`).join("");
 }
