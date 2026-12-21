@@ -848,7 +848,7 @@ function renderContact() {
   const addrs = [DATA.email, DATA.personalEmail].filter(Boolean);
   const mails = addrs.map((m) => `<li><a href="mailto:${esc(m)}">${esc(m)}</a></li>`).join("");
   const li = DATA.links.find((l) => l.label === "LinkedIn" && l.url);
-  $("hero-contact").innerHTML = [
+  $("hero-contact").innerHTML = "Get in touch: " + [
     ...addrs.map((m) => `<a href="mailto:${esc(m)}">${esc(m)}</a>`),
     ...(li ? [`<a href="${esc(li.url)}" target="_blank" rel="noopener">LinkedIn</a>`] : [])
   ].join(" | ");
